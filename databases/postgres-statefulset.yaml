@@ -31,6 +31,18 @@ spec:
   ports: 
     - port: 5432
       targetPort: 5432 
+---
+#create Secrets
+apiVersion: v1 
+kind: Secret
+metadata: 
+  name: postgres-secret
+  namespace: dev
+type: Opaque
+data:
+  POSTGRES_PASSWORD: cG9zdGdyZXNz
+
+
 
 ---
 #Create Statful Set
@@ -58,7 +70,10 @@ spec:
             - containerPort: 5432
           env:
             - name: POSTGRES_PASSWORD
-              value: "postgress"
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
             - name: POSTGRES_DB
               value: shop
             - name: PGDATA
