@@ -1,0 +1,51 @@
+#Create a headless Service
+apiVersion: v1 
+kind: Service
+metadata:
+  name: order-db-service  
+  namespace: dev 
+spec:
+  ports:
+    - port: 27017 
+      targetPort: 27017 
+  clusterIP: None  
+  selector:  
+    app: order-db  
+
+---
+#Create stateful Set
+apiVersion: apps/v1 
+kind: StatefulSet
+metadata:  
+  name: order-db
+  namespace: dev 
+spec:
+  selector:
+    matchLabels:
+      app: order-db
+  replicas: 1
+  serviceName: order-db-service
+  template:
+    metadata:
+      labels:
+        app: order-db
+    spec:
+      containers:
+        - name: mongodb 
+          image: mongo:latest 
+          ports: 
+            - containerPort: 27017 
+          volumeMounts:
+            - name: mongo-order-storage
+              mountPath: "/data/db"
+  volumeClaimTemplates:
+    - metadata:
+        name: mongo-order-storage
+      spec: 
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: "local-path" 
+        resources:
+          requests:
+            storage: 1Gi         
+               
+      
