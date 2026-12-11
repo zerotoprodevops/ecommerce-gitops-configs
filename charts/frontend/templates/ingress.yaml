@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1 
+kind: Ingress
+metadata:
+  name: ecomm-shop-ingress
+  namespace: dev 
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: shop.mjs.com
+      http:
+        paths:
+          - path: "/"
+            pathType: Prefix
+            backend:
+              service: 
+                name: frontend-svc
+                port: 
+                  number: 80
+

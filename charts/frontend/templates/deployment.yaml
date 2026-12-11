@@ -1,0 +1,22 @@
+apiVersion: apps/v1 
+kind: Deployment
+metadata: 
+  name: ecommerce-frontend-deployment
+  namespace: dev 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ecom-frontend
+  template:
+    metadata:
+      labels: 
+        app: ecom-frontend
+        env: dev  
+    spec:
+      containers:
+        - name: ecom-frontend-container
+          image: jyotimanab/ecommerce-shop-frontend:latest
+          ports:  
+            - containerPort: 80
+        
