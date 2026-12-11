@@ -1,5 +1,5 @@
 apiVersion: networking.k8s.io/v1
-kine: Ingress  
+kind: Ingress  
 metadata:
   name: api-ingress
   namespace: dev  
@@ -9,14 +9,14 @@ spec:
     - host: api.mjs.com
       http:
         paths:
-          - path: product 
+          - path: "/products" 
             pathType: Prefix 
             backend:
               service:
                 name: product-service
                 port: 
                   number: 5000
-          - path: order 
+          - path: "/orders" 
             pathType: Prefix 
             backend:
               service: 
